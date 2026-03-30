@@ -25,7 +25,7 @@
         android:inputType="text" />
 
     <Button
-        android:id="@+id/button2"
+        android:id="@+id/buttonOk"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/bottonOk_text" />

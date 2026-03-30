@@ -14,7 +14,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
+       // setContentView(R.layout.activity_main)
 
         //Binding para el layout se hace como una tradicion
         val binding = ActivityMainBinding.inflate(layoutInflater)
