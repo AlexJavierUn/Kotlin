@@ -9,4 +9,10 @@
     <string name="bottonAdd_text">Sumar</string>
 
 
+
+    <string name="editTextUser_hint">Ingresar un usuario</string>
+    <string name="editTextPassword_hint">Clave</string>
+    <string name="bottonOk_text">Aceptar</string>
+
+
 </resources>

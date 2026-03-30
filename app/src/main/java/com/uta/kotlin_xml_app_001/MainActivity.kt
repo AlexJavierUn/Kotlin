@@ -34,17 +34,33 @@ class MainActivity : AppCompatActivity() {
 
 
        //Con binding
-        val editTextFirstNumber = binding.editTextFirstNumber.text.toString().toInt()
-        val editTextSecondNumber = binding.editTextSecondNumber.text.toString().toInt()
-        val textViewResult = binding.textViewResult.text.toString().toInt()
-        val buttonAdd = binding.buttonAdd.text.toString().toInt()
+//        val editTextFirstNumber = binding.editTextFirstNumber.text.toString().toInt()
+//        val editTextSecondNumber = binding.editTextSecondNumber.text.toString().toInt()
+//        val textViewResult = binding.textViewResult.text.toString().toInt()
+//        val buttonAdd = binding.buttonAdd
 
+
+        /*
         buttonAdd.setOnClickListener {
             val firstNumber = editTextFirstNumber.text.toString().toInt()
             val secondNumber = editTextSecondNumber.text.toString().toInt()
 
             val total = firstNumber + secondNumber
             textViewResult.setText(total.toString())
+
+
+
+        }
+         */
+        //Con  binding
+        binding.buttonAdd.setOnClickListener {
+            val firstNumber = binding.editTextFirstNumber.text.toString().toInt()
+            val secondNumber = binding.editTextSecondNumber.text.toString().toInt()
+
+            val total = firstNumber + secondNumber
+            binding.textViewResult.text= total.toString()
+
+
 
 
 
