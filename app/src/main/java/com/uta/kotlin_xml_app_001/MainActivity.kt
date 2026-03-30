@@ -8,25 +8,45 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.uta.kotlin_xml_app_001.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
+        //Binding para el layout se hace como una tradicion
+        val binding = ActivityMainBinding.inflate(layoutInflater)
+        //Apunta a la raiz y a cada componente
+        setContentView(binding.root)
+
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val editTextFirstNumber = findViewById<EditText>(R.id.editTextFirstNumber)
-        val editTextSecondNumber = findViewById<EditText>(R.id.editTextSecondNumber)
-        val textViewResult = findViewById<TextView>(R.id.textViewResult)
-        val buttonAdd = findViewById<Button>(R.id.buttonAdd)
+      //  val editTextFirstNumber = findViewById<EditText>(R.id.editTextFirstNumber)
+      //  val editTextSecondNumber = findViewById<EditText>(R.id.editTextSecondNumber)
+      //  val textViewResult = findViewById<TextView>(R.id.textViewResult)
+      //  val buttonAdd = findViewById<Button>(R.id.buttonAdd)
+
+
+       //Con binding
+        val editTextFirstNumber = binding.editTextFirstNumber.text.toString().toInt()
+        val editTextSecondNumber = binding.editTextSecondNumber.text.toString().toInt()
+        val textViewResult = binding.textViewResult.text.toString().toInt()
+        val buttonAdd = binding.buttonAdd.text.toString().toInt()
+
         buttonAdd.setOnClickListener {
             val firstNumber = editTextFirstNumber.text.toString().toInt()
             val secondNumber = editTextSecondNumber.text.toString().toInt()
-            val result = firstNumber + secondNumber
+
+            val total = firstNumber + secondNumber
+            textViewResult.setText(total.toString())
+
+
 
         }
 
