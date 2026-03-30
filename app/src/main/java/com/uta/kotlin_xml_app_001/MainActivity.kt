@@ -1,6 +1,9 @@
 package com.uta.kotlin_xml_app_001
 
 import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -16,5 +19,17 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val editTextFirstNumber = findViewById<EditText>(R.id.editTextFirstNumber)
+        val editTextSecondNumber = findViewById<EditText>(R.id.editTextSecondNumber)
+        val textViewResult = findViewById<TextView>(R.id.textViewResult)
+        val buttonAdd = findViewById<Button>(R.id.buttonAdd)
+        buttonAdd.setOnClickListener {
+            val firstNumber = editTextFirstNumber.text.toString().toInt()
+            val secondNumber = editTextSecondNumber.text.toString().toInt()
+            val result = firstNumber + secondNumber
+
+        }
+
+
     }
 }
